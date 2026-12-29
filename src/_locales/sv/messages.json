@@ -98,6 +98,9 @@
   "deleteButton": {
     "message": "Ta bort"
   },
+  "tabUrlError": {
+    "message": "Det gick inte att läsa flikens webbadress. Ange en webbadress manuellt."
+  },
   "invalidUrlMessage": {
     "message": "Vänligen ange en giltig URL"
   },

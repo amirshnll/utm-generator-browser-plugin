@@ -98,6 +98,9 @@
   "deleteButton": {
     "message": "हटाएं"
   },
+  "tabUrlError": {
+    "message": "इस टैब का पता नहीं पढ़ा जा सका। वेब पता खुद दर्ज करें।"
+  },
   "invalidUrlMessage": {
     "message": "कृपया एक वैध URL दर्ज करें"
   },

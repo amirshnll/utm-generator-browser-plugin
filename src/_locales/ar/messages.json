@@ -119,6 +119,9 @@
   "deleteButton": {
     "message": "حذف"
   },
+  "tabUrlError": {
+    "message": "تعذّرت قراءة عنوان علامة التبويب هذه. أدخل عنوان الويب يدويًا."
+  },
   "invalidUrlMessage": {
     "message": "الرجاء إدخال رابط صحيح"
   },

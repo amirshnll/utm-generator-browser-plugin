@@ -1,6 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
   const utmForm = document.getElementById('utmForm');
   const urlInput = document.getElementById('url');
+  const tabUrlError = document.getElementById('tabUrlError');
   const urlError = document.getElementById('urlError');
   const utmSourceInput = document.getElementById('utmSource');
   const utmMediumInput = document.getElementById('utmMedium');
@@ -39,6 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   settingsButton.addEventListener('click', openSettings);
   getCurrentUrlButton.addEventListener('click', getCurrentTabUrl);
+  urlInput.addEventListener('input', () => tabUrlError.classList.remove('visible'));
   exportHistoryButton.addEventListener('click', exportHistory);
 
   function loadLanguageSettings() {
@@ -53,33 +55,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  function getCurrentTabUrl() {
-    try {
-      window.ExtCompat.tabsQuery({ active: true, lastFocusedWindow: true }, (tabs) => {
-        if (tabs && tabs.length > 0) {
-          const tab = tabs[0];
-          if (!tab.url || tab.status === "loading") {
-            window.ExtCompat.tabsGet(tab.id, (updatedTab) => {
-              if (updatedTab && updatedTab.url) {
-                processTabUrl(updatedTab.url);
-              } else {
-                window.ExtCompat.executeScript(tab.id, {
-                  code: 'window.location.href'
-                }, (results) => {
-                  if (results && results[0]) {
-                    processTabUrl(results[0]);
-                  } else {
-                  }
-                });
-              }
-            });
-          } else if (tab.url) {
-            processTabUrl(tab.url);
-          }
-        } else {
-        }
-      });
-    } catch (error) {
+  async function getCurrentTabUrl() {
+    urlError.classList.remove('visible');
+    const url = await window.ExtCompat.getActiveTabUrl().catch(() => '');
+    tabUrlError.classList.toggle('visible', !url);
+    if (url) {
+      processTabUrl(url);
+    } else {
+      urlInput.focus();
     }
   }
 
@@ -146,6 +129,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function handleFormSubmit(e) {
     e.preventDefault();
+    tabUrlError.classList.remove('visible');
     const url = urlInput.value.trim();
 
     if (!isValidUrl(url)) {

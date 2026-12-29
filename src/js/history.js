@@ -1,5 +1,5 @@
 (function (global) {
-  const { storageCall } = global.ExtCompat;
+  const { localGet, localSet, syncGet, removeSyncedHistory } = global.ExtCompat;
   const limit = 10;
   let queue = Promise.resolve();
   let checkedSync = false;
@@ -12,7 +12,7 @@
   }
 
   async function read() {
-    const local = await storageCall('local', 'get', ['history', 'historyMigrationPending']);
+    const local = await localGet(['history', 'historyMigrationPending']);
     const history = entries(local.history);
     if (checkedSync) return history;
 
@@ -20,7 +20,7 @@
     migrationPending = local.history === undefined || local.historyMigrationPending === true;
     let legacy;
     try {
-      legacy = await storageCall('sync', 'get', 'history');
+      legacy = await syncGet('history');
     } catch {
       // New links can still be saved locally. Retry migration on the next popup.
       checkedSync = true;
@@ -31,14 +31,14 @@
       history.push(...entries(legacy.history));
       history.sort((a, b) => b.timestamp - a.timestamp);
       history.splice(limit);
-      await storageCall('local', 'set', { history, historyMigrationPending: false });
+      await localSet({ history, historyMigrationPending: false });
     }
 
     migrationPending = false;
     checkedSync = true;
     if (legacy.history !== undefined) {
       // A failed cleanup is retried on open, without reimporting deleted links.
-      await storageCall('sync', 'remove', 'history').catch(() => {
+      await removeSyncedHistory().catch(() => {
         console.warn('Could not remove legacy link history from browser sync.');
       });
     }
@@ -52,7 +52,7 @@
       if (change) {
         change(history);
         const pending = migrationPending && history.length > 0;
-        await storageCall('local', 'set', { history, historyMigrationPending: pending });
+        await localSet({ history, historyMigrationPending: pending });
         migrationPending = pending;
       }
       return history;

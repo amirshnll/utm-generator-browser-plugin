@@ -98,6 +98,9 @@
   "deleteButton": {
     "message": "Удалить"
   },
+  "tabUrlError": {
+    "message": "Не удалось прочитать адрес вкладки. Введите веб-адрес вручную."
+  },
   "invalidUrlMessage": {
     "message": "Пожалуйста, введите корректный URL"
   },

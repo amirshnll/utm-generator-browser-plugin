@@ -98,6 +98,9 @@
   "deleteButton": {
     "message": "মুছুন"
   },
+  "tabUrlError": {
+    "message": "এই ট্যাবের ঠিকানা পড়া যায়নি। নিজে ওয়েব ঠিকানা লিখুন।"
+  },
   "invalidUrlMessage": {
     "message": "অনুগ্রহ করে একটি বৈধ URL লিখুন"
   },

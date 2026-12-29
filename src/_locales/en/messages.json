@@ -101,6 +101,9 @@
   "deleteButton": {
     "message": "Delete"
   },
+  "tabUrlError": {
+    "message": "Cannot read this tab’s URL. Enter a web address manually."
+  },
   "invalidUrlMessage": {
     "message": "Please enter a valid URL"
   },

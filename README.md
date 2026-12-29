@@ -33,7 +33,7 @@ A browser extension that helps you create and manage UTM tracking links easily f
 
 ## Tests
 
-Run `node --test tests/history.test.js` with Node.js 20 or later to check history migration and local storage using both browser API styles.
+Run `node --test` with Node.js 20 or later to check permissions, active tab access, history migration and storage in both browser API styles.
 
 ## Build Release
 
@@ -72,6 +72,11 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 ## License
 
 This project is licensed under the Apache-2.0 license - see the LICENSE file for details.
+
+## Permissions
+
+- `activeTab` lets the popup read the active tab’s web address when you click “Get current tab URL”. If the address is unavailable, you can enter it manually.
+- `storage` lets the extension keep recent links locally and remember your language and saved custom parameters.
 
 ## Privacy
 

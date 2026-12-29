@@ -98,6 +98,9 @@
   "deleteButton": {
     "message": "حذف کریں"
   },
+  "tabUrlError": {
+    "message": "اس ٹیب کا پتہ نہیں پڑھا جا سکا۔ ویب ایڈریس خود درج کریں۔"
+  },
   "invalidUrlMessage": {
     "message": "براہ کرم درست URL درج کریں"
   },

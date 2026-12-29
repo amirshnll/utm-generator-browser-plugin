@@ -98,6 +98,9 @@
   "deleteButton": {
     "message": "Supprimer"
   },
+  "tabUrlError": {
+    "message": "Impossible de lire l’URL de cet onglet. Saisissez une adresse web manuellement."
+  },
   "invalidUrlMessage": {
     "message": "Veuillez entrer une URL valide"
   },

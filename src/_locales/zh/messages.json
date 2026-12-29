@@ -98,6 +98,9 @@
   "deleteButton": {
     "message": "删除"
   },
+  "tabUrlError": {
+    "message": "无法读取此标签页的网址。请手动输入网址。"
+  },
   "invalidUrlMessage": {
     "message": "请输入有效的URL"
   },

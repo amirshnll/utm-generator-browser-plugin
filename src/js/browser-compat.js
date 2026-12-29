@@ -1,23 +1,15 @@
 (function (global) {
-  const rawApi = global.browser || global.chrome || null;
-  const isPromiseApi = typeof global.browser !== 'undefined';
+  const { browser, chrome } = global;
+  const rawApi = browser || chrome;
 
-  function getLastError() {
-    try {
-      return global.chrome && global.chrome.runtime ? global.chrome.runtime.lastError : null;
-    } catch (error) {
-      return null;
-    }
-  }
-
-  function withChromeCallback(defaultValue, callback, fn) {
-    fn(function (result) {
-      if (getLastError()) {
-        callback(defaultValue);
-        return;
-      }
-
-      callback(result);
+  // Preserve Chrome errors so a failed local write cannot trigger sync cleanup.
+  function chromeCall(invoke) {
+    return new Promise((resolve, reject) => {
+      invoke(result => {
+        const error = chrome.runtime.lastError;
+        if (error) reject(new Error(error.message));
+        else resolve(result);
+      });
     });
   }
 
@@ -52,27 +44,33 @@
       return '';
     },
 
-    // Keep storage failures distinguishable from missing keys during migration.
-    async storageCall(area, method, argument) {
-      const storage = rawApi.storage[area];
-      if (isPromiseApi) {
-        return storage[method](argument);
-      }
+    async localGet(keys) {
+      if (browser) return browser.storage.local.get(keys);
+      return chromeCall(done => chrome.storage.local.get(keys, done));
+    },
 
-      return new Promise((resolve, reject) => {
-        storage[method](argument, (result) => {
-          const error = getLastError();
-          if (error) {
-            reject(new Error(error.message));
-          } else {
-            resolve(result);
-          }
-        });
-      });
+    async localSet(items) {
+      if (browser) return browser.storage.local.set(items);
+      return chromeCall(done => chrome.storage.local.set(items, done));
+    },
+
+    async syncGet(keys) {
+      if (browser) return browser.storage.sync.get(keys);
+      return chromeCall(done => chrome.storage.sync.get(keys, done));
+    },
+
+    async syncSet(items) {
+      if (browser) return browser.storage.sync.set(items);
+      return chromeCall(done => chrome.storage.sync.set(items, done));
+    },
+
+    async removeSyncedHistory() {
+      if (browser) return browser.storage.sync.remove('history');
+      return chromeCall(done => chrome.storage.sync.remove('history', done));
     },
 
     storageGet(keys, callback) {
-      compat.storageCall('sync', 'get', keys).then(
+      compat.syncGet(keys).then(
         (result) => callback(result || {}),
         () => callback({})
       );
@@ -80,58 +78,15 @@
 
     storageSet(items, callback) {
       const done = typeof callback === 'function' ? callback : function () {};
-      compat.storageCall('sync', 'set', items).then(done, done);
+      compat.syncSet(items).then(done, done);
     },
 
-    tabsQuery(queryInfo, callback) {
-      if (!rawApi || !rawApi.tabs || !rawApi.tabs.query) {
-        callback([]);
-        return;
-      }
-
-      if (isPromiseApi) {
-        rawApi.tabs.query(queryInfo).then(
-          (tabs) => callback(tabs || []),
-          () => callback([])
-        );
-        return;
-      }
-
-      withChromeCallback([], callback, (done) => rawApi.tabs.query(queryInfo, done));
-    },
-
-    tabsGet(tabId, callback) {
-      if (!rawApi || !rawApi.tabs || !rawApi.tabs.get) {
-        callback(null);
-        return;
-      }
-
-      if (isPromiseApi) {
-        rawApi.tabs.get(tabId).then(
-          (tab) => callback(tab || null),
-          () => callback(null)
-        );
-        return;
-      }
-
-      withChromeCallback(null, callback, (done) => rawApi.tabs.get(tabId, done));
-    },
-
-    executeScript(tabId, details, callback) {
-      if (!rawApi || !rawApi.tabs || !rawApi.tabs.executeScript) {
-        callback([]);
-        return;
-      }
-
-      if (isPromiseApi) {
-        rawApi.tabs.executeScript(tabId, details).then(
-          (results) => callback(results || []),
-          () => callback([])
-        );
-        return;
-      }
-
-      withChromeCallback([], callback, (done) => rawApi.tabs.executeScript(tabId, details, done));
+    async getActiveTabUrl() {
+      const query = { active: true, currentWindow: true };
+      const [tab] = browser
+        ? await browser.tabs.query(query)
+        : await chromeCall(done => chrome.tabs.query(query, done));
+      return tab && tab.url && /^https?:\/\//i.test(tab.url) ? tab.url : '';
     },
 
     openOptionsPage() {

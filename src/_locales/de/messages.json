@@ -98,6 +98,9 @@
   "deleteButton": {
     "message": "Löschen"
   },
+  "tabUrlError": {
+    "message": "Die URL dieses Tabs ist nicht verfügbar. Bitte die Webadresse manuell eingeben."
+  },
   "invalidUrlMessage": {
     "message": "Bitte geben Sie eine gültige URL ein"
   },

@@ -119,6 +119,9 @@
   "deleteButton": {
     "message": "حذف"
   },
+  "tabUrlError": {
+    "message": "خواندن آدرس این تب ممکن نیست. آدرس وب را دستی وارد کنید."
+  },
   "invalidUrlMessage": {
     "message": "لطفاً یک آدرس معتبر وارد کنید"
   },

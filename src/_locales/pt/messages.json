@@ -98,6 +98,9 @@
   "deleteButton": {
     "message": "Excluir"
   },
+  "tabUrlError": {
+    "message": "Não foi possível ler o URL desta aba. Digite um endereço da web manualmente."
+  },
   "invalidUrlMessage": {
     "message": "Por favor, insira uma URL válida"
   },

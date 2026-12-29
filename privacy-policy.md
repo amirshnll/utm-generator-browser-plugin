@@ -20,4 +20,6 @@ The extension uses `storage.sync` for your language and the names and values of 
 
 ## Browser access and exports
 
-The extension uses storage permissions for history and settings. Tab and website permissions let it read the active tab’s address when you request it. Copying a link places it on your clipboard. Exporting history or settings creates a file you control. Check URLs for sensitive information before sharing links or files.
+The extension uses the `storage` permission for history and settings. Opening the toolbar popup grants temporary access to the active tab through `activeTab`. The extension reads the current web address only when you click “Get current tab URL” to fill the form. It does not read page contents or request permanent access to websites.
+
+Copying a link places it on your clipboard. Exporting history or settings creates a file you control. Check URLs for sensitive information before sharing links or files.

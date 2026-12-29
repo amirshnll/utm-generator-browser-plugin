@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "UTM Link Generator",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Generate UTM links with source, medium, campaign, term & content params. Custom fields, history, multi-language.",
   "default_locale": "en",
   "browser_specific_settings": {
@@ -26,9 +26,7 @@
   },
   "permissions": [
     "storage",
-    "tabs",
-    "activeTab",
-    "<all_urls>"
+    "activeTab"
   ],
   "icons": {
     "16": "images/icon16.png",

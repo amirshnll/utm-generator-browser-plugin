@@ -101,6 +101,9 @@
   "deleteButton": {
     "message": "삭제"
   },
+  "tabUrlError": {
+    "message": "이 탭의 URL을 읽을 수 없습니다. 웹 주소를 직접 입력하세요."
+  },
   "invalidUrlMessage": {
     "message": "유효한 URL을 입력해주세요"
   },
