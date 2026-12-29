@@ -8,7 +8,7 @@ A browser extension that helps you create and manage UTM tracking links easily f
 - Support for additional parameters like GCLID and GTM Debug.
 - Add custom parameters to your tracking links.
 - Copy generated links with a single click.
-- Save link history for easy reference.
+- Keep up to 10 recent links in the current browser profile.
 - Multi-language support. (15+ languages)
 - Dark mode support.
 - Available for Chrome and Firefox browsers.
@@ -30,6 +30,10 @@ A browser extension that helps you create and manage UTM tracking links easily f
 1. Download the add-on from [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/utm-link-generator/).
 2. Click "Add to Firefox".
 3. The UTM Link Generator icon will appear in your browser toolbar.
+
+## Tests
+
+Run `node --test tests/history.test.js` with Node.js 20 or later to check history migration and local storage using both browser API styles.
 
 ## Build Release
 
@@ -71,4 +75,4 @@ This project is licensed under the Apache-2.0 license - see the LICENSE file for
 
 ## Privacy
 
-This extension does not collect any personal data. All data is stored locally on your device. See our [Privacy Policy](privacy-policy.md) for more information.
+Since version 1.1.1, full URLs and timestamps are saved in `storage.local`. Open the popup after updating to migrate available history from `storage.sync` and remove the old history key. Language and saved custom parameters still use browser sync. See the [Privacy Policy](privacy-policy.md) for details.

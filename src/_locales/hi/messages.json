@@ -77,6 +77,9 @@
   "clearHistoryButton": {
     "message": "इतिहास साफ़ करें"
   },
+  "historyError": {
+    "message": "लिंक का स्थानीय इतिहास उपलब्ध नहीं है। फिर से कोशिश करें।"
+  },
   "noHistoryMessage": {
     "message": "अभी तक कोई इतिहास नहीं"
   },

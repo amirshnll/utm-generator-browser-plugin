@@ -77,6 +77,9 @@
   "clearHistoryButton": {
     "message": "پاک کردن تاریخچه"
   },
+  "historyError": {
+    "message": "دسترسی به تاریخچهٔ محلی لینک‌ها ممکن نشد. دوباره تلاش کنید."
+  },
   "noHistoryMessage": {
     "message": "هنوز تاریخچه‌ای وجود ندارد"
   },

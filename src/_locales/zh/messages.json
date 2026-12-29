@@ -77,6 +77,9 @@
   "clearHistoryButton": {
     "message": "清除历史记录"
   },
+  "historyError": {
+    "message": "无法访问本地链接历史记录。请重试。"
+  },
   "noHistoryMessage": {
     "message": "暂无历史记录"
   },

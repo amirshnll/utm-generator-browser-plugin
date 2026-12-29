@@ -77,6 +77,9 @@
   "clearHistoryButton": {
     "message": "تاریخ صاف کریں"
   },
+  "historyError": {
+    "message": "لنکس کی مقامی ہسٹری تک رسائی نہیں ہو سکی۔ دوبارہ کوشش کریں۔"
+  },
   "noHistoryMessage": {
     "message": "ابھی تک کوئی تاریخ نہیں"
   },

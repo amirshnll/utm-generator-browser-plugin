@@ -77,6 +77,9 @@
   "clearHistoryButton": {
     "message": "مسح السجل"
   },
+  "historyError": {
+    "message": "تعذّر الوصول إلى سجل الروابط المحلي. يُرجى المحاولة مرة أخرى."
+  },
   "noHistoryMessage": {
     "message": "لا يوجد سجل بعد"
   },

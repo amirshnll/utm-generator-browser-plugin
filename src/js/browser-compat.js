@@ -52,39 +52,35 @@
       return '';
     },
 
-    storageGet(keys, callback) {
-      if (!rawApi || !rawApi.storage || !rawApi.storage.sync) {
-        callback({});
-        return;
-      }
-
+    // Keep storage failures distinguishable from missing keys during migration.
+    async storageCall(area, method, argument) {
+      const storage = rawApi.storage[area];
       if (isPromiseApi) {
-        rawApi.storage.sync.get(keys).then(
-          (result) => callback(result || {}),
-          () => callback({})
-        );
-        return;
+        return storage[method](argument);
       }
 
-      withChromeCallback({}, callback, (done) => rawApi.storage.sync.get(keys, done));
+      return new Promise((resolve, reject) => {
+        storage[method](argument, (result) => {
+          const error = getLastError();
+          if (error) {
+            reject(new Error(error.message));
+          } else {
+            resolve(result);
+          }
+        });
+      });
+    },
+
+    storageGet(keys, callback) {
+      compat.storageCall('sync', 'get', keys).then(
+        (result) => callback(result || {}),
+        () => callback({})
+      );
     },
 
     storageSet(items, callback) {
       const done = typeof callback === 'function' ? callback : function () {};
-
-      if (!rawApi || !rawApi.storage || !rawApi.storage.sync) {
-        done();
-        return;
-      }
-
-      if (isPromiseApi) {
-        rawApi.storage.sync.set(items).then(done, done);
-        return;
-      }
-
-      withChromeCallback(null, function () {
-        done();
-      }, (next) => rawApi.storage.sync.set(items, next));
+      compat.storageCall('sync', 'set', items).then(done, done);
     },
 
     tabsQuery(queryInfo, callback) {

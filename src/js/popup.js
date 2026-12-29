@@ -17,6 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const copyButton = document.getElementById('copyButton');
   const copiedMessage = document.getElementById('copiedMessage');
   const historyList = document.getElementById('historyList');
+  const historyError = document.getElementById('historyError');
   const noHistory = document.getElementById('noHistory');
   const clearHistoryButton = document.getElementById('clearHistoryButton');
   const settingsButton = document.getElementById('settingsButton');
@@ -28,12 +29,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
   let customParamCounter = 0;
   loadSavedCustomParams();
-  loadHistory();
+  LinkHistory.list().then(updateHistoryDisplay, showHistoryError);
 
   utmForm.addEventListener('submit', handleFormSubmit);
   addCustomParamButton.addEventListener('click', addCustomParam);
   copyButton.addEventListener('click', copyGeneratedLink);
-  clearHistoryButton.addEventListener('click', clearHistory);
+  clearHistoryButton.addEventListener('click', () => {
+    LinkHistory.clear().then(updateHistoryDisplay, showHistoryError);
+  });
   settingsButton.addEventListener('click', openSettings);
   getCurrentUrlButton.addEventListener('click', getCurrentTabUrl);
   exportHistoryButton.addEventListener('click', exportHistory);
@@ -155,7 +158,7 @@ document.addEventListener('DOMContentLoaded', () => {
     resultContainer.style.display = 'block';
     generatedLinkInput.value = generatedUrl;
 
-    saveToHistory(generatedUrl);
+    LinkHistory.add(generatedUrl).then(updateHistoryDisplay, showHistoryError);
   }
 
   function generateUtmLink() {
@@ -299,9 +302,7 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    window.ExtCompat.storageGet('history', (result) => {
-      const history = result.history || [];
-
+    LinkHistory.list().then((history) => {
       if (history.length === 0) {
         alert('No history to export');
         return;
@@ -331,7 +332,7 @@ document.addEventListener('DOMContentLoaded', () => {
       document.getElementById('cancelExport').addEventListener('click', () => {
         exportOptions.parentNode.removeChild(exportOptions);
       });
-    });
+    }, showHistoryError);
   }
 
   function exportAsJson(history) {
@@ -366,32 +367,16 @@ document.addEventListener('DOMContentLoaded', () => {
     URL.revokeObjectURL(url);
   }
 
-  function saveToHistory(link) {
-    window.ExtCompat.storageGet('history', (result) => {
-      let history = result.history || [];
-
-      history.unshift({
-        link: link,
-        timestamp: Date.now()
-      });
-
-      if (history.length > 10) {
-        history = history.slice(0, 10);
-      }
-
-      window.ExtCompat.storageSet({ history: history }, () => {
-        updateHistoryDisplay(history);
-      });
-    });
-  }
-  function loadHistory() {
-    window.ExtCompat.storageGet('history', (result) => {
-      const history = result.history || [];
-      updateHistoryDisplay(history);
-    });
+  function showHistoryError() {
+    noHistory.style.display = 'none';
+    historyError.classList.add('visible');
   }
 
   function updateHistoryDisplay(history) {
+    historyError.classList.remove('visible');
+    const exportOptions = document.querySelector('.export-options');
+    if (exportOptions) exportOptions.remove();
+
     while (historyList.firstChild && historyList.firstChild !== noHistory) {
       historyList.removeChild(historyList.firstChild);
     }
@@ -437,7 +422,7 @@ document.addEventListener('DOMContentLoaded', () => {
       editBtn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" height="16" viewBox="0 0 24 24" width="16"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>';
       editBtn.title = 'Edit';
       editBtn.addEventListener('click', () => {
-        editHistoryItem(index, item);
+        editHistoryItem(item);
       });
 
       const deleteBtn = document.createElement('button');
@@ -448,7 +433,7 @@ document.addEventListener('DOMContentLoaded', () => {
       deleteBtn.style.backgroundColor = '#b00020';
 
       deleteBtn.addEventListener('click', () => {
-        deleteHistoryItem(index);
+        deleteHistoryItem(item);
       });
 
       actionsDiv.appendChild(copyBtn);
@@ -462,7 +447,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  function editHistoryItem(index, item) {
+  function editHistoryItem(item) {
     try {
       const url = new URL(item.link);
 
@@ -517,31 +502,13 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }, 5000);
 
-      deleteHistoryItem(index, false);
+      deleteHistoryItem(item);
     } catch (e) {
     }
   }
 
-  function deleteHistoryItem(index, updateDisplay = true) {
-    window.ExtCompat.storageGet('history', (result) => {
-      let history = result.history || [];
-
-      if (index >= 0 && index < history.length) {
-        history.splice(index, 1);
-
-        window.ExtCompat.storageSet({ history: history }, () => {
-          if (updateDisplay) {
-            updateHistoryDisplay(history);
-          }
-        });
-      }
-    });
-  }
-
-  function clearHistory() {
-    window.ExtCompat.storageSet({ history: [] }, () => {
-      updateHistoryDisplay([]);
-    });
+  function deleteHistoryItem(item) {
+    LinkHistory.remove(item).then(updateHistoryDisplay, showHistoryError);
   }
 
   function openSettings() {

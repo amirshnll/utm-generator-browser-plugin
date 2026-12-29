@@ -80,6 +80,9 @@
   "clearHistoryButton": {
     "message": "Clear History"
   },
+  "historyError": {
+    "message": "Could not access local link history. Please try again."
+  },
   "noHistoryMessage": {
     "message": "No history yet"
   },

@@ -77,6 +77,9 @@
   "clearHistoryButton": {
     "message": "Очистить историю"
   },
+  "historyError": {
+    "message": "Не удалось получить доступ к локальной истории ссылок. Повторите попытку."
+  },
   "noHistoryMessage": {
     "message": "История пуста"
   },

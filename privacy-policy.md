@@ -1,33 +1,23 @@
 # Privacy Policy for UTM Link Generator
 
-## Introduction
-This Privacy Policy explains how the UTM Link Generator browser extension ("we", "our", or "the extension") collects, uses, and protects your information when you use our extension.
+UTM Link Generator builds links in your browser. The extension does not send your links or settings to the developer and does not use analytics or tracking services.
 
-## Information Collection
-The UTM Link Generator extension is designed with privacy in mind and collects minimal data:
+## Link history
 
-1. **Local Storage**: We store your UTM parameter preferences and link history locally on your device using browser storage. This data never leaves your device and is not accessible to us or any third parties.
+Starting with version 1.1.1, the extension saves up to 10 recent links in local extension storage (`storage.local`) in your browser profile. Each entry contains the full URL, including any query parameters and fragment, and the time you generated it. The extension does not write new history to browser sync.
 
-2. **No Personal Information**: We do not collect any personally identifiable information such as names, email addresses, or IP addresses.
+You can delete individual links or clear the entire history in the extension popup. Clearing history affects this browser profile. It does not erase exported files, clipboard copies or local history on other devices.
 
-3. **No Analytics**: We do not use any analytics or tracking tools to monitor your usage of the extension.
+## Upgrading from earlier versions
 
-4. **Permissions**: The extension requires certain permissions to function properly:
-   - Storage: To save your preferences and link history locally
-   - Tabs/ActiveTab: To access the current tab's URL for UTM parameter generation
-   - <all_urls>: To allow the extension to work on any website you visit
+Version 1.1.0 stored history in `storage.sync`. If you enabled sync for extensions, your browser may have copied those links to other devices signed in to the same account.
 
-## Data Usage
-The data stored locally is used solely to:
-- Remember your UTM parameter preferences
-- Store your generated UTM links for convenience
-- Provide a better user experience by saving your settings
+When you open the updated popup, the extension checks for old history. It copies available entries into local storage before asking the browser to remove the old history key from sync. If cleanup fails, the extension retries on a later open without restoring links you deleted. The browser controls when removal reaches other devices, so the old history may no longer be available to import on every device. Older versions can still write history to sync. Update the extension on all your devices.
 
-## Data Sharing
-We do not share any data with third parties because we do not collect any data from your device.
+## Settings and browser sync
 
-## Data Security
-Since all data is stored locally on your device, the security of your information depends on your browser's security measures. We recommend keeping your browser updated to ensure the best protection.
+The extension uses `storage.sync` for your language and the names and values of custom parameters you save in Settings. Depending on your browser and account settings, the browser may sync these preferences across devices. Avoid saving secrets or personal information in custom parameters. You can remove saved parameters in Settings.
 
-## Changes to This Privacy Policy
-We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on the extension's store page. You are advised to review this Privacy Policy periodically for any changes.
+## Browser access and exports
+
+The extension uses storage permissions for history and settings. Tab and website permissions let it read the active tab’s address when you request it. Copying a link places it on your clipboard. Exporting history or settings creates a file you control. Check URLs for sensitive information before sharing links or files.

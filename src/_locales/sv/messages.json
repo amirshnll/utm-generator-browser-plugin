@@ -77,6 +77,9 @@
   "clearHistoryButton": {
     "message": "Rensa historik"
   },
+  "historyError": {
+    "message": "Det gick inte att komma åt den lokala länkhistoriken. Försök igen."
+  },
   "noHistoryMessage": {
     "message": "Ingen historik ännu"
   },

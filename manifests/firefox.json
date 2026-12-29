@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "UTM Link Generator",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Generate UTM links with source, medium, campaign, term & content params. Custom fields, history, multi-language.",
   "default_locale": "en",
   "browser_specific_settings": {
